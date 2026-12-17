@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ФинТрек - Транзакции</title>
+    <!-- Подключаем ОБА файла стилей из папки css -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/style_trans.css">
+</head>
+<body>
+
+    <!-- Шапка сайта -->
+    <header class="header">
+        <div class="logo">
+            <!-- Картинка из папки images -->
+            <img src="images/logo.svg" alt="Логотип ФинТрек" width="40" height="40">
+            <div>
+                <h1>ФинТрек</h1>
+                <p>Личные финансы</p>
+            </div>
+        </div>
+        
+        <!-- Меню навигации (ссылка ведет на саму страницу transactions.html) -->
+        <nav class="nav-menu">
+            <a href="index.html">Главная</a>
+            <a href="transactions.html" class="active">Транзакции</a>
+        </nav>
+        
+        <div class="user-profile">
+            <span class="avatar">АА</span>
+        </div>
+    </header>
+
+    <!-- Основной контент страницы транзакций -->
+    <main class="main-content">
+        <section class="page-header">
+            <h2>Транзакции</h2>
+            <button class="btn-primary" id="openModalBtn">+ Добавить</button>
+        </section>
+
+        <!-- Фильтры -->
+        <div class="filters">
+            <select name="month" id="month-filter">
+                <!-- Опции добавит скрипт -->
+            </select>
+            <select name="category" id="category">
+                <option value="all">Все категории</option>
+                <option value="food">Продукты</option>
+                <option value="transport">Транспорт</option>
+            </select>
+        </div>
+
+        <!-- Таблица с операциями -->
+        <div class="transactions-table card">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Дата</th>
+                        <th>Категория</th>
+                        <th>Сумма</th>
+                        <th class="hide-mobile">Комментарий</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="date-cell">...</td>
+                        <td>Кафе</td>
+                        <td class="text-red">-500 ₽</td>
+                        <td class="hide-mobile">Обед</td>
+                    </tr>
+                    <tr>
+                        <td class="date-cell">...</td>
+                        <td>Транспорт</td>
+                        <td class="text-red">-300 ₽</td>
+                        <td class="hide-mobile">Такси</td>
+                    </tr>
+                    <tr>
+                        <td class="date-cell">...</td>
+                        <td>Зарплата</td>
+                        <td class="text-green">+50 000 ₽</td>
+                        <td class="hide-mobile">Аванс</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </main>
+
+    <!-- СКРИПТ СИНХРОНИЗАЦИИ И ЗАГРУЗКИ ДАННЫХ -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const now = new Date();
+            
+            // 1. Заполняем фильтр месяцев
+            const monthFilter = document.getElementById('month-filter');
+            if (monthFilter) {
+                let currentMonth = now.toLocaleDateString('ru-RU', { month: 'long', year: 'numeric' });
+                currentMonth = currentMonth.charAt(0).toUpperCase() + currentMonth.slice(1);
+                monthFilter.innerHTML = `<option value="current">${currentMonth}</option>`;
+            }
+
+            // 2. Загружаем данные в таблицу
+            const tableBody = document.querySelector('.transactions-table tbody');
+            if (tableBody) {
+                const savedTransactions = JSON.parse(localStorage.getItem('transactionsList')) || [];
+                tableBody.innerHTML = '';
+
+                if (savedTransactions.length === 0) {
+                    tableBody.innerHTML = `
+                        <tr><td class="date-cell">...</td><td>Кафе</td><td class="text-red">-500 ₽</td><td class="hide-mobile">Обед</td></tr>
+                        <tr><td class="date-cell">...</td><td>Транспорт</td><td class="text-red">-300 ₽</td><td class="hide-mobile">Такси</td></tr>
+                        <tr><td class="date-cell">...</td><td>Зарплата</td><td class="text-green">+50 000 ₽</td><td class="hide-mobile">Аванс</td></tr>
+                    `;
+                } else {
+                    savedTransactions.forEach(op => {
+                        const newRow = document.createElement('tr');
+                        newRow.innerHTML = `
+                            <td>${op.date || 'Сегодня'}</td>
+                            <td>${op.category}</td>
+                            <td class="text-red">-${op.amount} ₽</td>
+                            <td class="hide-mobile">Сохранено</td>
+                        `;
+                        tableBody.appendChild(newRow);
+                    });
+                }
+
+                // 3. Заполняем даты для базовых строк
+                const dateCells = document.querySelectorAll('.date-cell');
+                if (dateCells.length >= 3) {
+                    dateCells[0].innerText = now.toLocaleDateString('ru-RU'); 
+                    const yesterday = new Date(now);
+                    yesterday.setDate(yesterday.getDate() - 1);
+                    dateCells[1].innerText = yesterday.toLocaleDateString('ru-RU');
+                    const dayBefore = new Date(now);
+                    dayBefore.setDate(dayBefore.getDate() - 2);
+                    dateCells[2].innerText = dayBefore.toLocaleDateString('ru-RU');
+                }
+            }
+        });
+    </script>
+
+    <!-- ПОДКЛЮЧАЕМ ОСНОВНОЙ СКРИПТ -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="js/script.js"></script>
+</body>
+</html>

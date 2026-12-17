@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ФинТрек - Главная</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Шапка сайта -->
+    <header class="header">
+        <div class="logo">
+            <img src="images/logo.svg" alt="Логотип ФинТрек" width="40" height="40">
+            <div>
+                <h1>ФинТрек</h1>
+                <p>Личные финансы</p>
+            </div>
+        </div>
+                <nav class="nav-menu">
+            <a href="index.html" class="active">Главная</a>
+            <a href="transactions.html">Транзакции</a>
+        </nav>
+        <div class="user-profile">
+            <span class="avatar">АА</span>
+            <a href="login.html" class="logout-btn">Выйти</a>
+        </div>
+    </header>
+
+    <!-- Основной контент -->
+    <main class="main-content">
+        
+        <!-- Приветствие и кнопка добавления -->
+        <section class="page-header">
+            <div>
+                <p class="date" id="current-date">Загрузка даты...</p>
+                <h2>Добрый день, Анна!</h2>
+            </div>
+             <div class="header-buttons">
+                <button class="btn-secondary" id="resetBtn">Сбросить данные</button>
+                <button class="btn-primary" id="openModalBtn">+ Добавить операцию</button>
+            </div>
+        </section>
+
+        <!-- Карточки со статистикой -->
+        <section class="stats-cards">
+            <h2 style="display: none;">Общая статистика</h2>
+            <article class="card balance-card">
+                <h3>БАЛАНС</h3>
+                <p class="amount">50 000 ₽</p>
+                <span>за текущий месяц</span>
+            </article>
+            <article class="card income-card">
+                <h3>ДОХОДЫ</h3>
+                <p class="amount text-green">80 000 ₽</p>
+                <span>за текущий месяц</span>
+            </article>
+            <article class="card expense-card">
+                <h3>РАСХОДЫ</h3>
+                <p class="amount text-red" id="total-expenses">30 000 ₽</p>
+                <span>за текущий месяц</span>
+            </article>
+        </section>
+
+        <!-- График и операции -->
+        <div class="dashboard-grid">
+            <!-- Блок с графиком -->
+            <section class="chart-section card">
+                <h2>Расходы по категориям</h2>
+                <p class="subtitle" id="chart-date">Загрузка...</p>
+                
+                <canvas id="expensesChart"></canvas>
+            </section>
+
+            <!-- Блок с последними операциями -->
+            <aside class="recent-transactions card">
+                <div class="section-header">
+                    <h2>Последние операции</h2>
+                    <a href="transactions.html">Все</a>
+                </div>
+                <ul class="transaction-list">
+                    <li>
+                        <span class="icon">☕</span>
+                        <div class="info">
+                            <strong>Кафе</strong>
+                            <p>Обед</p>
+                        </div>
+                        <span class="amount text-red">-500 ₽</span>
+                    </li>
+                    <li>
+                        <span class="icon">🚕</span>
+                        <div class="info">
+                            <strong>Такси</strong>
+                            <p>Поездка домой</p>
+                        </div>
+                        <span class="amount text-red">-300 ₽</span>
+                    </li>
+                    <li>
+                        <span class="icon">🛒</span>
+                        <div class="info">
+                            <strong>Продукты</strong>
+                            <p>Покупки на неделю</p>
+                        </div>
+                        <span class="amount text-red">-2 000 ₽</span>
+                    </li>
+                </ul>
+            </aside>
+        </div>
+    </main>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="js/script.js"></script>
+
+ <!-- Скрипт синхронизации времени  --> 
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const now = new Date();
+
+            //   Дата в приветствии
+            const dateElement = document.getElementById('current-date');
+            if (dateElement) {
+                const options = { weekday: 'long', day: 'numeric', month: 'long' };
+                let dateString = now.toLocaleDateString('ru-RU', options);
+                dateElement.innerText = dateString.charAt(0).toUpperCase() + dateString.slice(1);
+            }
+
+            //  Месяц и год на графике
+            const chartDateElement = document.getElementById('chart-date');
+            if (chartDateElement) {
+                const chartOptions = { month: 'long', year: 'numeric' };
+                let chartString = now.toLocaleDateString('ru-RU', chartOptions);
+                chartDateElement.innerText = chartString.charAt(0).toUpperCase() + chartString.slice(1);
+            }
+        });
+    </script>
+
+</body>
+</html>
