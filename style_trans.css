@@ -1,0 +1,72 @@
+/* Блок фильтров */
+.filters {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+.filters select {
+    padding: 10px 15px;
+    border: 1px solid #E2E8F0;
+    border-radius: 8px;
+    background-color: #FFFFFF;
+    color: #1E293B;
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+    cursor: pointer;
+    min-width: 150px;
+}
+
+.filters select:focus {
+    border-color: #10B981; /* Зеленый фокус */
+}
+
+/* Таблица */
+.transactions-table {
+    overflow-x: auto; /* Чтобы таблица прокручивалась на телефоне, если не влезает */
+    padding: 0; /* Убираем внутренние отступы для таблицы */
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+thead {
+    background-color: #F8FAFC;
+    border-bottom: 2px solid #E2E8F0;
+}
+
+th {
+    padding: 15px 20px;
+    font-size: 12px;
+    text-transform: uppercase;
+    color: #64748B;
+    font-weight: 600;
+}
+
+td {
+    padding: 15px 20px;
+    border-bottom: 1px solid #F1F5F9;
+    font-size: 14px;
+}
+
+tbody tr:hover {
+    background-color: #F8FAFC; /* Подсветка строки при наведении */
+}
+
+/* --- АДАПТИВНОСТЬ --- */
+@media (max-width: 768px) {
+    /* На мобильных устройствах скрываем столбец с комментарием, чтобы не было тесно */
+    .hide-mobile {
+        display: none;
+    }
+    
+    th, td {
+        padding: 12px 10px;
+        font-size: 13px;
+    }
+}
